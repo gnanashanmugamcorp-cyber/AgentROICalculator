@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic AI ROI & Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Agentic AI ROI & Cost Calculator</h1>
+    <p class="subtitle">Estimate monthly infrastructure + platform costs and business ROI for agentic AI workloads across hyperscalers.</p>
+
+    <section class="card">
+      <h2>Deployment Inputs</h2>
+      <div class="grid">
+        <label>
+          Hyperscaler
+          <select id="provider">
+            <option value="aws">AWS</option>
+            <option value="azure">Azure</option>
+            <option value="gcp">GCP</option>
+          </select>
+        </label>
+
+        <label>
+          Agent orchestration service
+          <input id="agentService" type="text" readonly />
+        </label>
+
+        <label>
+          Hosting platform
+          <input id="hostingService" type="text" readonly />
+        </label>
+
+        <label>
+          Active agents
+          <input id="agents" type="number" min="1" value="10" />
+        </label>
+
+        <label>
+          Avg tasks per agent / day
+          <input id="tasksPerDay" type="number" min="1" value="30" />
+        </label>
+
+        <label>
+          Avg tokens per task
+          <input id="tokensPerTask" type="number" min="100" value="4000" step="100" />
+        </label>
+
+        <label>
+          Model cost per 1M tokens (USD)
+          <input id="modelCostPerM" type="number" min="0" value="4" step="0.1" />
+        </label>
+
+        <label>
+          Compute nodes (EC2/VM/GCE)
+          <input id="computeNodes" type="number" min="1" value="3" />
+        </label>
+
+        <label>
+          Cost per node / month (USD)
+          <input id="nodeCost" type="number" min="0" value="220" step="1" />
+        </label>
+
+        <label>
+          Managed Kubernetes premium / month (USD)
+          <input id="k8sPremium" type="number" min="0" value="75" step="1" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Business Inputs</h2>
+      <div class="grid">
+        <label>
+          Hours saved per task
+          <input id="hoursSaved" type="number" min="0" value="0.15" step="0.01" />
+        </label>
+
+        <label>
+          Fully loaded labor rate / hour (USD)
+          <input id="laborRate" type="number" min="0" value="70" step="1" />
+        </label>
+
+        <label>
+          Monthly revenue uplift (USD)
+          <input id="revenueUplift" type="number" min="0" value="15000" step="100" />
+        </label>
+
+        <label>
+          Risk/compliance overhead / month (USD)
+          <input id="riskOverhead" type="number" min="0" value="1200" step="50" />
+        </label>
+      </div>
+      <button id="calculate">Calculate ROI</button>
+    </section>
+
+    <section class="card results" id="results" aria-live="polite">
+      <h2>Results</h2>
+      <div class="result-grid">
+        <article>
+          <h3>Monthly Platform Cost</h3>
+          <p id="monthlyCost">$0</p>
+        </article>
+        <article>
+          <h3>Monthly Business Value</h3>
+          <p id="monthlyValue">$0</p>
+        </article>
+        <article>
+          <h3>Net Benefit</h3>
+          <p id="netBenefit">$0</p>
+        </article>
+        <article>
+          <h3>ROI</h3>
+          <p id="roi">0%</p>
+        </article>
+        <article>
+          <h3>Estimated Payback</h3>
+          <p id="payback">N/A</p>
+        </article>
+      </div>
+      <p class="note" id="assumptionNote"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
